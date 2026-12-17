@@ -29,6 +29,14 @@ def self_check(text: str) -> None:
         raise ValueError("entry must be a single line")
     if "http://" in text or "https://" in text:
         raise ValueError("entry must not contain a link")
+    if text.lstrip().startswith(("- ", "* ", "1. ")):
+        raise ValueError("entry must not be a list item")
+    # One excuse, one breath: a single terminal period, no extra
+    # sentence-ending punctuation that would split it in two.
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be one sentence ending in a period")
+    if any(mark in text for mark in "!?"):
+        raise ValueError("entry must not contain '!' or '?'")
 
 
 def main() -> int:
